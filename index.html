@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Pearl Dubai - Luxury Hotel Reservations</title>
+    
+    <!-- Tailwind CSS CDN (Framework Obligatorio) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'black-pearl': '#0a0a0a',
+                        'gold': '#d4af37',
+                        'gold-light': '#f4e5c2',
+                        'gold-dark': '#b8941e',
+                        'pearl': '#f5f5f0',
+                        'pearl-dark': '#e8e8dd',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- LOGIN -->
+    <div id="loginSection" class="auth-container">
+        <div class="auth-card">
+            <div class="hotel-logo">Black Pearl Dubai</div>
+            <h2>Bienvenido</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="loginEmail" required placeholder="su-email@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-luxury">Iniciar Sesión</button>
+            </form>
+            <p class="text-center">¿No tiene cuenta? <a href="#" id="showRegister">Crear cuenta</a></p>
+        </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registerSection" class="auth-container hidden">
+        <div class="auth-card">
+            <div class="hotel-logo">Black Pearl Dubai</div>
+            <h2>Crear Cuenta</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="regCargo" required placeholder="+971 XX XXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="regPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Cuenta</label>
+                    <select id="regRole" required>
+                        <option value="">Seleccione</option>
+                        <option value="cliente">Huésped</option>
+                        <option value="operador">Personal del Hotel</option>
+                        <option value="administrador">Administrador</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-luxury">Registrarse</button>
+            </form>
+            <p class="text-center">¿Ya tiene cuenta? <a href="#" id="showLogin">Iniciar sesión</a></p>
+        </div>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="mainPanel" class="hidden">
+        <header class="luxury-header">
+            <div class="header-content">
+                <div class="hotel-logo">Black Pearl Dubai</div>
+                <nav class="header-nav">
+                    <button class="nav-btn active" data-view="reservas">Reservas</button>
+                    <button class="nav-btn" data-view="nueva">Nueva Reserva</button>
+                    <button class="nav-btn hidden" data-view="agenda" id="navAgenda">Agenda</button>
+                    <button class="nav-btn hidden" data-view="stats" id="navStats">Dashboard</button>
+                    <button class="nav-btn hidden" data-view="usuarios" id="navUsers">Usuarios</button>
+                </nav>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <span class="badge-luxury" id="userRole"></span>
+                    <button class="btn-logout" id="logoutBtn">Salir</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Vista: Reservas -->
+        <div id="viewReservas" class="view active">
+            <div class="view-header">
+                <h2>Reservas del Hotel</h2>
+                <div class="filters">
+                    <select id="filterEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="confirmada">Confirmada</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                </div>
+            </div>
+            <div id="reservasList"></div>
+        </div>
+
+        <!-- Vista: Nueva Reserva -->
+        <div id="viewNueva" class="view">
+            <div class="view-header">
+                <h2>Nueva Reserva</h2>
+            </div>
+            <form id="reservaForm" class="luxury-form">
+                <input type="hidden" id="reservaId">
+                
+                <div class="form-section">
+                    <h3>Información del Huésped</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="nombreHuesped" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="clienteEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Personas</label>
+                            <input type="number" id="numPersonas" min="1" max="6" value="2" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Fechas de Estadía</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check-In</label>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-Out</label>
+                            <input type="date" id="checkOut" required>
+                        </div>
+                    </div>
+                    <p id="totalNoches" class="info-text"></p>
+                </div>
+
+                <div class="form-section">
+                    <h3>Selección de Habitación</h3>
+                    <div class="room-grid" id="roomSelection">
+                        <!-- Habitaciones se cargan dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="form-section hidden" id="bedSection">
+                    <h3>Tipo de Cama</h3>
+                    <div class="bed-options" id="bedOptions">
+                        <!-- Opciones de cama -->
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Servicios Adicionales</h3>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="transporte" value="transporte">
+                            <span>Transporte desde/hacia aeropuerto (+$150 USD)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Método de Pago</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="metodoPago" value="tarjeta" required>
+                            <div class="payment-card">
+                                <span class="payment-icon">💳</span>
+                                <span>Tarjeta de Crédito/Débito</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="metodoPago" value="paypal">
+                            <div class="payment-card">
+                                <span class="payment-icon">🅿️</span>
+                                <span>PayPal</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="metodoPago" value="transferencia">
+                            <div class="payment-card">
+                                <span class="payment-icon">🏦</span>
+                                <span>Transferencia Bancaria</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <h3>Resumen de Precio</h3>
+                    <div class="price-row">
+                        <span>Habitación x <span id="summaryNoches">0</span> noches</span>
+                        <span id="summaryHabitacion">$0</span>
+                    </div>
+                    <div class="price-row" id="transporteRow" style="display:none">
+                        <span>Transporte</span>
+                        <span>$150</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total</span>
+                        <span id="totalPrecio">$0 USD</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-luxury btn-large">Confirmar Reserva y Pagar</button>
+            </form>
+        </div>
+
+        <!-- Vista: Agenda -->
+        <div id="viewAgenda" class="view">
+            <div class="view-header">
+                <h2>Agenda Diaria</h2>
+                <input type="date" id="agendaFecha">
+            </div>
+            <div id="agendaList"></div>
+        </div>
+
+        <!-- Vista: Estadísticas -->
+        <div id="viewStats" class="view">
+            <div class="view-header">
+                <h2>Dashboard</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card-luxury">
+                    <h3>Total Reservas</h3>
+                    <p id="statTotal">0</p>
+                </div>
+                <div class="stat-card-luxury pending">
+                    <h3>Pendientes</h3>
+                    <p id="statPendiente">0</p>
+                </div>
+                <div class="stat-card-luxury confirmed">
+                    <h3>Confirmadas</h3>
+                    <p id="statConfirmada">0</p>
+                </div>
+                <div class="stat-card-luxury cancelled">
+                    <h3>Canceladas</h3>
+                    <p id="statCancelada">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista: Usuarios -->
+        <div id="viewUsuarios" class="view">
+            <div class="view-header">
+                <h2>Gestión de Usuarios</h2>
+            </div>
+            <div id="usersList"></div>
+        </div>
+    </div>
+
+    <!-- Modal Universal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-luxury">
+            <h3 id="modalTitle"></h3>
+            <div id="modalBody"></div>
+            <div class="modal-actions">
+                <button class="btn-luxury" id="modalOk">Aceptar</button>
+                <button class="btn-secondary" id="modalCancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Imagen -->
+    <div id="imageModal" class="modal hidden">
+        <div class="modal-image">
+            <span class="close-modal" id="closeImageModal">&times;</span>
+            <img id="modalImage" src="" alt="Vista de habitación">
+            <p id="modalImageCaption"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

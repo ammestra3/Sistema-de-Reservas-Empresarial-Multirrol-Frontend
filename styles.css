@@ -1,0 +1,774 @@
+/* Fuentes de lujo */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Variables de Lujo */
+:root {
+    --black-pearl: #0a0a0a;
+    --gold: #d4af37;
+    --gold-light: #f4e5c2;
+    --gold-dark: #b8941e;
+    --pearl: #f5f5f0;
+    --pearl-dark: #e8e8dd;
+    --silver: #c0c0c0;
+    --white: #ffffff;
+    --gray-dark: #1a1a1a;
+    --gray-light: #2a2a2a;
+    --success: #2d8659;
+    --warning: #d4af37;
+    --danger: #8b0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, var(--black-pearl) 0%, var(--gray-dark) 50%, var(--black-pearl) 100%);
+    min-height: 100vh;
+    color: var(--pearl);
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Logo del Hotel */
+.hotel-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    letter-spacing: 3px;
+}
+
+/* Autenticación */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920') center/cover;
+    position: relative;
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 10, 10, 0.85);
+}
+
+.auth-card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(42, 42, 42, 0.95) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(245, 245, 240, 0.05);
+    border: 2px solid var(--gray-light);
+    border-radius: 10px;
+    color: var(--pearl);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(245, 245, 240, 0.08);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-section {
+    background: rgba(26, 26, 26, 0.5);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--gray-light);
+    margin-bottom: 2rem;
+}
+
+.form-section h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.luxury-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Botones de Lujo */
+.btn-luxury {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    color: var(--black-pearl);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    width: 100%;
+}
+
+.btn-luxury:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+}
+
+.btn-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.1rem;
+}
+
+.btn-secondary {
+    background: var(--gray-light);
+    color: var(--pearl);
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-logout {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Header de Lujo */
+.luxury-header {
+    background: linear-gradient(135deg, var(--black-pearl) 0%, var(--gray-dark) 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--pearl);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.nav-btn:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.badge-luxury {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black-pearl);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Vistas */
+.view {
+    display: none;
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.view.active {
+    display: block;
+}
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: rgba(26, 26, 26, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--gold);
+}
+
+.view-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 2rem;
+}
+
+/* Tarjetas de Reserva de Lujo */
+#reservasList,
+#agendaList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.reserva-card-luxury {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(42, 42, 42, 0.9));
+    border: 2px solid var(--gray-light);
+    border-left: 5px solid var(--gold);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.reserva-card-luxury:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+    border-left-color: var(--gold-light);
+}
+
+.reserva-card-luxury.pendiente {
+    border-left-color: var(--warning);
+}
+
+.reserva-card-luxury.confirmada {
+    border-left-color: var(--success);
+}
+
+.reserva-card-luxury.cancelada {
+    border-left-color: var(--danger);
+    opacity: 0.7;
+}
+
+.reserva-header-luxury {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 1rem;
+}
+
+.reserva-header-luxury h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.5rem;
+}
+
+.estado-badge-luxury {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.estado-badge-luxury.pendiente {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.estado-badge-luxury.confirmada {
+    background: rgba(45, 134, 89, 0.2);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+.estado-badge-luxury.cancelada {
+    background: rgba(139, 0, 0, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 0.8rem;
+    color: var(--pearl);
+}
+
+.info-row strong {
+    min-width: 140px;
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.reserva-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.reserva-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reserva-image:hover {
+    transform: scale(1.05);
+}
+
+/* Selección de Habitaciones */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.room-option {
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid var(--gray-light);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.room-option:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.room-option.selected {
+    border-color: var(--gold);
+    border-width: 3px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+.room-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 1.5rem;
+}
+
+.room-info h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.room-price {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+.room-features {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.room-features li {
+    color: var(--pearl);
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+}
+
+.room-features li::before {
+    content: '✓ ';
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Opciones de Cama */
+.bed-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.bed-option {
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bed-option:hover {
+    border-color: var(--gold);
+}
+
+.bed-option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.bed-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Métodos de Pago */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.payment-option input[type="radio"] {
+    display: none;
+}
+
+.payment-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.payment-option input:checked + .payment-card {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.payment-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Resumen de Precio */
+.price-summary {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(42, 42, 42, 0.9));
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.price-summary h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    color: var(--pearl);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.price-row.total {
+    border-bottom: none;
+    border-top: 2px solid var(--gold);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* Estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card-luxury {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(42, 42, 42, 0.9));
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.stat-card-luxury h3 {
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.stat-card-luxury p {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+}
+
+/* Checkbox personalizado */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    color: var(--pearl);
+    padding: 1rem;
+    background: rgba(26, 26, 26, 0.5);
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.checkbox-label:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-luxury {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.98), rgba(42, 42, 42, 0.98));
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
+}
+
+.modal-luxury h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modal-image {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.modal-image img {
+    width: 100%;
+    border-radius: 15px;
+    border: 3px solid var(--gold);
+}
+
+.close-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 3rem;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+/* Enlaces */
+a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+/* Info Text */
+.info-text {
+    color: var(--gold-light);
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+/* Comentarios Admin */
+.admin-comment {
+    background: rgba(212, 175, 55, 0.1);
+    border-left: 3px solid var(--gold);
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 5px;
+}
+
+.admin-comment h4 {
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+    }
+    
+    .header-nav {
+        overflow-x: auto;
+        width: 100%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #reservasList,
+    #agendaList {
+        grid-template-columns: 1fr;
+    }
+    
+    .hotel-logo {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animaciones */
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
